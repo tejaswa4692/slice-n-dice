@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dva1s5teaxgjj"]
+
+[ext_resource type="Texture2D" uid="uid://yx4312nqxblt" path="res://Vefects/splat.png" id="1_sc876"]
+
+[node name="Decal" type="Decal" unique_id=1804672246]
+transform = Transform3D(5.985, 0, 0, 0, 5.985, 0, 0, 0, 5.985, 0, 0, 0)
+layers = 2
+size = Vector3(4, 4, 4)
+texture_albedo = ExtResource("1_sc876")

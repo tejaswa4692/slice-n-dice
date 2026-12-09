@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ihm46dfnwxbt"]
+
+[ext_resource type="Script" uid="uid://c76fdovgjl0sg" path="res://Objects/ev3/projectiles/projectile_1.gd" id="1_6hvcx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o7wsb"]
+radius = 0.12207031
+radial_segments = 4
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6hvcx"]
+albedo_color = Color(0.7946478, 0.53969914, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.3492382, 0.1529024, 1)
+emission_energy_multiplier = 10.38
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uo3b0"]
+radius = 1.051903
+
+[node name="projectile" type="Area3D" unique_id=451779060]
+script = ExtResource("1_6hvcx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=56217283]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_o7wsb")
+surface_material_override/0 = SubResource("StandardMaterial3D_6hvcx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1787993956]
+shape = SubResource("SphereShape3D_uo3b0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

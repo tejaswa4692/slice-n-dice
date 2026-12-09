@@ -8,7 +8,6 @@ func shoot() -> void:
 	get_tree().current_scene.add_child(vom_inst)
 	var randomnum = randi_range(0,  len(wyrm.segments) - 1)
 	vom_inst.set_track(wyrm.player, wyrm.segments[randomnum].global_position)
-	print(vom_inst.global_position, " ", wyrm.segments[randomnum].global_position)
 
 func shoot_timer_timeout() -> void:
 	shoot()

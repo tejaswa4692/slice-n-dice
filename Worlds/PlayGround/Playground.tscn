@@ -21,10 +21,12 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=680091279]
 environment = ExtResource("1_dvhlp")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2020946447]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4472847, -0.48446488, -6.356243)
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2020946447 groups=["world"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.42737, -0.41986775, -39.56291)
 use_collision = true
-size = Vector3(103.84565, 1, 108.06298)
+collision_layer = 7
+collision_mask = 7
+size = Vector3(289.0315, 1, 264.12732)
 material = SubResource("StandardMaterial3D_73ide")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=1016103270]
@@ -41,4 +43,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7462704, 2.453524)
 
 [node name="Wyrm" parent="." unique_id=1363220471 instance=ExtResource("6_61qt2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7380617, 55.168427)
-speed = 8.0

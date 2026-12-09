@@ -14,7 +14,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * sensitivity)
-		spring_arm_3d.rotation.x = clamp(spring_arm_3d.rotation.x + event.relative.y * sensitivity, -1.2, 0.3)
+		spring_arm_3d.rotation.x = clamp(spring_arm_3d.rotation.x + event.relative.y * sensitivity, -1.2, 1.2)
 	
 	
 	if event is InputEventKey:

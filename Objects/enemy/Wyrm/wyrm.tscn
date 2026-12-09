@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://x5o6mo1xtfk3" path="res://Objects/enemy/Wyrm/wyrm.gd" id="1_dyxrp"]
 [ext_resource type="Script" uid="uid://0mf3pma8qurt" path="res://Objects/enemy/Wyrm/shoot_projectile.gd" id="2_7nyfe"]
+[ext_resource type="Script" uid="uid://c4a5hesp0bcgg" path="res://Objects/enemy/Wyrm/wyrm_hitbox.gd" id="3_lggca"]
+[ext_resource type="Script" uid="uid://dkb3hbjnfxit4" path="res://Objects/enemy/Wyrm/second_phase.gd" id="4_nnxu8"]
+[ext_resource type="Script" uid="uid://d2y5ldw78ehog" path="res://Objects/enemy/Wyrm/first_phase.gd" id="5_qjqrw"]
+[ext_resource type="Script" uid="uid://dsn5spjf5jpgp" path="res://Objects/enemy/Wyrm/puke.gd" id="5_v5fff"]
+[ext_resource type="Script" uid="uid://qp7tkl8m7eyd" path="res://Objects/enemy/Wyrm/wyrm_area_3d.gd" id="7_oni1i"]
 
 [node name="Wyrm" type="Node3D" unique_id=1363220471]
 script = ExtResource("1_dyxrp")
@@ -10,8 +15,6 @@ head_size = 15.0
 tail_size = 15.0
 wave_amplitude = 5.635
 wave_phase = 6.715
-speed = 10.305
-orbit_radius = 18.185
 
 [node name="ShootProjectile" type="Node" parent="." unique_id=11941747]
 script = ExtResource("2_7nyfe")
@@ -19,4 +22,47 @@ script = ExtResource("2_7nyfe")
 [node name="VomitTimer" type="Timer" parent="." unique_id=558464272]
 autostart = true
 
+[node name="wyrm_hitbox" type="StaticBody3D" parent="." unique_id=2065537807]
+script = ExtResource("3_lggca")
+
+[node name="Control" type="Control" parent="." unique_id=743594696]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthBar" type="HSlider" parent="Control" unique_id=1940024453]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.06
+anchor_right = 0.9
+anchor_bottom = 0.06
+offset_bottom = 16.0
+grow_horizontal = 2
+max_value = 10000.0
+value = 10000.0
+editable = false
+scrollable = false
+
+[node name="SecondPhase" type="Node" parent="." unique_id=144836313]
+script = ExtResource("4_nnxu8")
+start_speed = 20.0
+acceleration = 20.0
+turn_rate = 5.0
+
+[node name="Puke" type="Node" parent="SecondPhase" unique_id=1818735206]
+script = ExtResource("5_v5fff")
+
+[node name="FirstPhase" type="Node" parent="." unique_id=1410791148]
+script = ExtResource("5_qjqrw")
+
+[node name="wyrm_area3d" type="Area3D" parent="." unique_id=1792155951]
+script = ExtResource("7_oni1i")
+
 [connection signal="timeout" from="VomitTimer" to="ShootProjectile" method="shoot_timer_timeout"]
+[connection signal="body_entered" from="wyrm_area3d" to="wyrm_area3d" method="_on_body_entered"]
+[connection signal="body_exited" from="wyrm_area3d" to="wyrm_area3d" method="_on_body_exited"]

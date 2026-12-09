@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ogdtb8r7hjlm"]
+
+[ext_resource type="ArrayMesh" uid="uid://qq76cklgbcgw" path="res://Vefects/Poo VFX/VFX/Meshes/SM_VFX_Smooth_Sphere_01_Static.tres" id="1_pwccx"]
+[ext_resource type="Material" uid="uid://idl1g30eumks" path="res://Vefects/Poo VFX/VFX/Materials/M_VFX_URP_Poo_Goo_01_Mesh.tres" id="2_bqaj8"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_m7fa4"]
+radius = 1.4017917
+
+[node name="WyrmPuke" type="RigidBody3D" unique_id=1097148362]
+collision_layer = 4
+collision_mask = 4
+
+[node name="Goo Mesh" type="MeshInstance3D" parent="." unique_id=1821049849]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 0, 0)
+mesh = ExtResource("1_pwccx")
+surface_material_override/0 = ExtResource("2_bqaj8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1288345370]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1984451894]
+shape = SubResource("SphereShape3D_m7fa4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1737073159]
+shape = SubResource("SphereShape3D_m7fa4")
