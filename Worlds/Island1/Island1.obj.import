@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dx1hub5edag8d"
+path="res://.godot/imported/Island1.obj-a1ccb9f045838f09d4bc70525ef5611c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Island1.obj-a1ccb9f045838f09d4bc70525ef5611c.mesh"]
+
+source_file="res://Worlds/Island1/Island1.obj"
+dest_files=["res://.godot/imported/Island1.obj-a1ccb9f045838f09d4bc70525ef5611c.mesh", "res://.godot/imported/Island1.obj-a1ccb9f045838f09d4bc70525ef5611c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

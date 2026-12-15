@@ -5,26 +5,26 @@ var armed: bool = false
 var body_in: bool = false
 var player = null
 
-func strike(duration: float = 0.3) -> void:
-	print(player)
-	if player != null:
-		player.hit()
-	#armed = true
-	#for body in get_overlapping_bodies():
-		#try_hit(body)
-	#await get_tree().create_timer(duration).timeout
-	#armed = false
+func _ready() -> void:
+	set_collision_layer_value(1, true)
+	set_collision_mask_value(1, true)
 
+func strike(duration: float = 0.0) -> void:
+	for b in get_overlapping_bodies():
+		if b.is_in_group("player"):
+			b.hit(40)
+			return
 
 func try_hit(body: Node3D) -> void:
-	print(body)
 	if armed and body.has_method("hit"):
 		print("tried hitting")
 		armed = false
-		body.hit()
+		body.hit(40)
 
 
 func _on_body_entered(body: Node3D) -> void:
+	
+	print("entered something", body)
 	if body.is_in_group("player"):
 		print("player in ")
 		player = body

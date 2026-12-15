@@ -12,7 +12,7 @@ class_name PlayerWalkController
 @export var flip_exit_time: float = 0.1
 @export var jump_velocity: float = 1.0
 @export var dash_speed: float = 18.0
-@export var dash_duration: float = 0.35
+@export var dash_duration: float = 1.0
 
 @export var attack_turn_scale: float = 0.4
 
@@ -22,6 +22,7 @@ class_name PlayerWalkController
 @onready var step_right: AudioStreamPlayer3D = $"../Step2"
 @onready var motion_module: MotionModule = $MotionModule
 @onready var state_machine: AnimationNodeStateMachinePlayback = playback.get("parameters/playback")
+@onready var player: Player = get_parent()
 
 enum State {Walk, Run, Idle, Flip, Attack, Dash}
 var state: State = State.Idle
@@ -70,6 +71,8 @@ func update(body: CharacterBody3D, delta: float) -> void:
 			motion_module.decelerate(body, delta)
 
 func stop(body: CharacterBody3D, delta: float) -> void:
+	if state == State.Dash:
+		player.iframe_off()
 	state = State.Idle
 	steer = 0.0
 	motion_module.decelerate(body, delta)
@@ -100,6 +103,7 @@ func update_animation(_delta: float) -> void:
 	if state == State.Dash:
 		if dash_timer > 0.0:
 			return
+		player.iframe_off()
 		state = ground_state()
 	if state == State.Flip:
 		if state_machine.get_current_node() == &"BackFlip":

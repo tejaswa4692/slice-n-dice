@@ -20,7 +20,7 @@ const TRAIL_STEP: float = 0.25
 @export var vibrate_duration: float = 5.0
 
 @export_group("Health")
-@export var health: float = 100.0:
+@export var health: float = 1000.0:
 	set(value):
 		health = value
 		if health_bar:
@@ -32,7 +32,7 @@ const TRAIL_STEP: float = 0.25
 @onready var health_bar: HSlider = $Control/HealthBar
 @onready var phases: Array[Node] = [$FirstPhase, $SecondPhase]
 
-@export var touch_radius: float = 2
+@export var touch_radius: float = 0.7
 
 var touch: WyrmArea3D
 

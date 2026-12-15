@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://vi47msk45j6p"]
+
+[ext_resource type="Shader" uid="uid://cwvwvnwoe4a04" path="res://Assets/Grass/GrassMatShader.tres" id="1_c2sqw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_c2sqw")
+shader_parameter/BaseColor = Color(0.141176, 0.156863, 0.0745098, 1)
+shader_parameter/WindColor = Color(0.384314, 0.529412, 0.301961, 1)
+shader_parameter/WindDirection = Vector2(1, 0)
+shader_parameter/WindSpeed = 1.0
+shader_parameter/WindSwayMultiplyer = 1.0
+shader_parameter/WindColorStrength = 0.3
+shader_parameter/HideRadius = 0.6
+shader_parameter/FadeWidth = 0.5

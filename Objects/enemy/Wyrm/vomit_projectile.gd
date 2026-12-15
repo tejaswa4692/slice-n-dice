@@ -7,6 +7,8 @@ class_name Vomit_Projectile
 
 @onready var splat = preload("uid://cklpcji6k8r3n")
 @onready var hit_loc: RayCast3D = $HitLoc
+@export var explosion_radius = 5
+var exploded: bool = false
 
 var direction: Vector3 = Vector3.FORWARD
 
@@ -38,13 +40,22 @@ func spawn_splat(location: Vector3) -> void:
 	splat_inst.scale *= 5
 
 func _on_hit_box_body_entered(body: Node3D) -> void:
+	if exploded:
+		return
 	if body.is_in_group("world"):
-		
+		exploded = true
+		for p in get_tree().get_nodes_in_group("player"):
+			if global_position.distance_to(p.global_position) <= explosion_radius:
+				p.hit(10)
+				
 		hit_loc.target_position = hit_loc.to_local(hit_loc.global_position + Vector3.DOWN * 5.0)
 		hit_loc.force_raycast_update()
-		
-		var collision_pt: Vector3 = hit_loc.get_collision_point()
-		spawn_splat(collision_pt)
+		if hit_loc.is_colliding():
+			spawn_splat(hit_loc.get_collision_point())
+		queue_free()
+	elif body.is_in_group("player"):
+		exploded = true
+		body.hit(20)
 		queue_free()
 
 func take_damage(damage) -> void:

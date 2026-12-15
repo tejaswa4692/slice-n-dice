@@ -9,10 +9,10 @@
 [ext_resource type="ArrayMesh" uid="uid://byifwgocixjqy" path="res://Assets/Protag/SwordSwosh.obj" id="6_0otsv"]
 [ext_resource type="PackedScene" uid="uid://ihm46dfnwxbt" path="res://Objects/ev3/projectiles/projectile1.tscn" id="6_o7wsb"]
 [ext_resource type="Shader" uid="uid://cxpdvsymsygfy" path="res://Objects/ev3/sword_slash.gdshader" id="7_efwj4"]
-[ext_resource type="Script" uid="uid://kdfi7vksgo8p" path="res://Objects/ev3/hurt_box_containers.gd" id="8_6jv04"]
 [ext_resource type="AudioStream" uid="uid://dm47phi427am4" path="res://Assets/Protag/Sounds/huh.mp3" id="9_2hy4y"]
 [ext_resource type="AudioStream" uid="uid://cm7rlwp2q8425" path="res://Assets/Protag/Sounds/step1.mp3" id="9_hr5l3"]
 [ext_resource type="AudioStream" uid="uid://bp54n254fddm" path="res://Assets/Protag/Sounds/step2.mp3" id="10_2hy4y"]
+[ext_resource type="Script" uid="uid://do1lhuyy5ox6e" path="res://Objects/ev3/player_armature_fuckery.gd" id="13_o7wsb"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ky5i0"]
 animation = &"BackFlip"
@@ -72,6 +72,7 @@ xfade_time = 0.05
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0h3sr"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b6klb"]
+switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wiqad"]
 xfade_time = 0.15
@@ -80,6 +81,7 @@ xfade_time = 0.15
 xfade_time = 0.15
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wrw1l"]
+switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tjq7r"]
 xfade_time = 0.1
@@ -117,10 +119,6 @@ shader_parameter/color = Color(0.6, 0.9, 1, 1)
 shader_parameter/progress = 1.0
 shader_parameter/trail = 0.215
 shader_parameter/intensity = 3.0
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uo3b0"]
-radius = 2.796875
-height = 5.59375
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqqjr"]
 resource_name = "Material"
@@ -1072,6 +1070,8 @@ _surfaces = [{
 "vertex_data": PackedByteArray("0vBSvquzNT8mnFA8xpMdvltejz9cJ5Q8wy3PvYQkjj8oRDg8miSjvXctkj8nRDg80vBSvquzNT8snVC80vBSvquzNT8snVC8miSjvXctkj8tRTi8miSjvXctkj8nRDg8miSjvXctkj8tRTi80vBSvquzNT8mnFA80vBSvquzNT8snVC8xpMdvltejz9cJ5Q8miSjvXctkj8tRTi8miSjvXctkj8nRDg8Y0KAvkEDWj83/xI9a9fqvYAhiz9pBQO0Y0KAvkEDWj95/xK9zZdFvoWMNT8rnVC8zZdFvoWMNT8lnFA80vBSvquzNT8mnFA8Y0KAvkEDWj83/xI9Y0KAvkEDWj95/xK9btoqvodwVj9pBQO01p4IvoU8gD8N+xQ9OXx2vtEdbj/XX2S91p4IvoU8gD9P+xS9AJ0LvrerjT/7/7S8uUj4vR0hlT/asVO8AJ0LvrerjT93/7Q8QZ1Jvph3az9FG449CURRvrN4gz9pBQO0OXx2vtEdbj/XX2S9uUj4vR0hlT/asVO8N8EcvsTKaD+VX2Q9zKgovkCjgT8ElTc9GD1HvrbFRD/ZCxY9wbJIvkkNgz8O+xQ9OXx2vtEdbj+VX2Q9Cq1avuFiWD/Qti89GD1HvrbFRD8bDBa9Cq1avuFiWD8Sty+9QZ1Jvph3az9lG469wbJIvkkNgz9Q+xS9N8EcvsTKaD/XX2S9zKgovkCjgT9GlTe9byPhvWacjz/bsVO8wy3PvYQkjj8uRTi8byPhvWacjz/VsFM8uUj4vR0hlT/UsFM8D9zCva8flT9N4Uk8wbJIvkkNgz8O+xQ9OXx2vtEdbj+VX2Q9uUj4vR0hlT/UsFM8wbJIvkkNgz9Q+xS9D9zCva8flT9N4Uk8D5aEvj2FWj9pBQO0DkQRvgljaD9pBQO0yKgAvjTgfz9pBQO0dUzzvRP5iz9bJ5Q8dUzzvRP5iz/fJ5S8pZDevTrAjj9pBQO0fBNuvlDTRT/aCxY9TtU0voLCVj82/xI9OoJavjIORT+3uTc9m6VKvswvND8JoT88ckRBvrcaRT9pBQO0WGREvmeRNT9pBQO0vmFGvsBhMT9pBQO0m6VKvswvND8JoT88xShSvp64NT9pBQO0m6VKvswvND8Poj+8m6VKvswvND8Poj+8TtU0voLCVj94/xK9OoJavjIORT/5uTe9fBNuvlDTRT8cDBa9xpMdvltejz/gJ5S8FLbsvcJekj9fPIK8NqzMvT8pkj+A83e8D9zCva8flT9T4km89JG3vezxjz95h0i8s77WvbA8jz9V4km87IjPvavsjT9pBQO09JG3vezxjz95h0i8iQvZvVx1jj9pBQO0s77WvbA8jz9P4Uk8FLbsvcJekj/bO4I8NqzMvT8pkj968nc89JG3vezxjz9zhkg89JG3vezxjz9zhkg89FCzvXxgjz9pBQO0LA+hvXQjkj9pBQO0iIEivuV1jz9pBQO0aaj7vcialT9pBQO0xpMdvltejz/gJ5S8D9zCva8flT9T4km8Dy+Avnr9bj9pBQO0QvRxvs51Rj9pBQO0fBNuvlDTRT/aCxY9fBNuvlDTRT8cDBa9xShSvp64NT9pBQO0BxXBveSqlT9pBQO0LA+hvXQjkj9pBQO0m0pJVv///z97VZug////P+p5xzzMuI3OvcSuhP///z+1KWQ1IroHZLUpZDX///+/T/tBu////7+9xK6EwaVb+U/7QbtHjeASm0pJVv///z+1KWQ1////v3tVm6D///8/T/tBu////7+9xK6E////P8Q9tHXrhrzuye3KbcptGolLCjpChKJ1A9bq0z7///+/0r7WauGf0e+bSklW7rcRncQ9tHWZfn/1Swo6QgBrsgDu3+5fhZyq6j/DcH9nn134Cw5txxKl8A5v/z9DQY+0D0DwgvXbVRSNvDIL6Dworbd7ir2P1WXtagx/BXz9nt3umiqZquSmBBkLDm3HgKUED7wyC+j///+/67WEb/+fo/BYiFqV0ayr8xO3RG////8/2VJLn5pkw2ZuRwqO35117Zl6Am/0kf/uQ+8TN////7/8EGUF/aH6CPoD8gBCon4PSx/Y0odNsY2D7+s1tp4AEKPqpvenmGgWJeo3F////783QxQG4+JmHDaXJmr///8/C2i8sqMQHVSXnSmv////P9lSS58gswbubkcKjgmePu0LaLyy////P0sf2NLwo5AZl50pr////z/MCDN3M3dmBK7kr2SombIQsu+yb7JvJYg1vzt8D5b5+Dv8Nj8LjgcLjqmPKW/WOCsmSCxo4aeUdD61BGnvkoHsKHwkaJSZXH+Rggo9////P8/tz23///+/kuyTbGuTSPbrmOsYlud6MpGCCj20/wC9HzLgTXawpmUKvZECAfolQAq9kQL///+/A+k/NfmmeAnaF9YDRYHJjNIX2Df///+/myB71f///7+29h37mwu9x9L/TAspC7/K1dBn4v///7/U4r4qi5QxXjEkKRcPKPzKuHNGDC70UkjU4r4qIrUxHL4+QEH///+/1mjOW/oV9yvhhEeJfA8yOkuL0n+AFWs6varUYpvDRYq9qtRiY7ht5YnJiknmtZsbrfpQha56qAI/MD6w////v1NVUtX///+/myB71f///7/V0Gfi////v7gcuJxuo2MNCSH1XvVeeu8mSCxoR1eS7NIX2Df///+/HzLgTeBNDxn+q//T////v636UIX///+/")
 }]
 blend_shape_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_v2i7q"]
 
 [sub_resource type="Animation" id="Animation_xgrwu"]
 resource_name = "BackFlip"
@@ -2729,7 +2729,7 @@ tracks/234/path = NodePath(".")
 tracks/234/interp = 1
 tracks/234/loop_wrap = true
 tracks/234/keys = {
-"times": PackedFloat32Array(0.13333334, 0.43333334),
+"times": PackedFloat32Array(0.1, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -6009,6 +6009,20 @@ tracks/232/path = NodePath("rig/Skeleton3D:VIS_upper_arm_ik_pole.R")
 tracks/232/interp = 1
 tracks/232/loop_wrap = true
 tracks/232/keys = PackedFloat32Array(0, 1, 0.99999994, 20.145086, 1, 0.033333335, 1, 1, 15.258066, 1, 0.06666667, 1, 0.99999994, 14.065401, 0.9999999, 0.083333336, 1, 0.9999999, 14.627772, 1)
+tracks/233/type = "method"
+tracks/233/imported = false
+tracks/233/enabled = true
+tracks/233/path = NodePath(".")
+tracks/233/interp = 1
+tracks/233/loop_wrap = true
+tracks/233/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"iframe_on"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_4dqne"]
 resource_name = "Idle"
@@ -9310,7 +9324,7 @@ tracks/233/use_blend = true
 
 [sub_resource type="Animation" id="Animation_rja1q"]
 resource_name = "Swing"
-length = 0.26666668
+length = 0.3
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -15881,6 +15895,18 @@ _data = {
 &"Walk": SubResource("Animation_p72sd")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o7wsb"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
 [node name="EV3" type="CharacterBody3D" unique_id=1121953283 groups=["player"]]
 collision_layer = 3
 collision_mask = 3
@@ -15900,6 +15926,7 @@ script = ExtResource("2_q44cx")
 playback = NodePath("../AnimationTree2")
 lean_angle_deg = 60.0
 jump_velocity = 5.0
+dash_duration = 0.35
 
 [node name="MotionModule" type="Node" parent="PlayerWalkController" unique_id=732114700]
 script = ExtResource("3_ky5i0")
@@ -15907,6 +15934,7 @@ script = ExtResource("3_ky5i0")
 [node name="PlayerCombatController" type="Node" parent="." unique_id=1226260170 node_paths=PackedStringArray("animation_tree")]
 script = ExtResource("3_j5m1q")
 animation_tree = NodePath("../AnimationTree2")
+buffer_time = 0.2
 end_at = 1.0
 
 [node name="PlayerShootController" type="Node" parent="." unique_id=1195073211 node_paths=PackedStringArray("muzzle")]
@@ -15961,17 +15989,6 @@ transform = Transform3D(7.415832e-08, -0.1285016, -0.9917094, 1.9539916e-08, 0.9
 visible = false
 mesh = ExtResource("6_0otsv")
 surface_material_override/0 = SubResource("ShaderMaterial_efwj4")
-
-[node name="HurtBoxContainers" type="Node3D" parent="." unique_id=1636353114 node_paths=PackedStringArray("hurtbox_array")]
-script = ExtResource("8_6jv04")
-hurtbox_array = [NodePath("HurtBox")]
-
-[node name="HurtBox" type="Area3D" parent="HurtBoxContainers" unique_id=379584514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1993876, 0.86888, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBoxContainers/HurtBox" unique_id=1176225449]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.20100212, -0.4473648, -0.2286377)
-shape = SubResource("CapsuleShape3D_uo3b0")
 
 [node name="rig" type="Node3D" parent="." unique_id=332370973]
 
@@ -17750,6 +17767,10 @@ transform = Transform3D(-0.2887679, 0.0007521808, 0.95739883, 0.0025640724, -0.9
 bone_name = "SwordBone"
 bone_idx = 236
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="rig/Skeleton3D/BoneAttachment3D" unique_id=1946358622]
+transform = Transform3D(0.13578682, 0.03974791, 0.06330127, -0.03846637, -0.07539016, 0.1298525, 0.06408811, -0.12946591, -0.05618086, -0.0029177368, 0.04536313, 0.009217374)
+mesh = SubResource("SphereMesh_v2i7q")
+
 [node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="rig/Skeleton3D" unique_id=236625842]
 setting_count = 1
 settings/0/root_bone_name = "Pony.01"
@@ -17819,11 +17840,50 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -71.0
-offset_top = -72.0
-offset_right = -12.0
-offset_bottom = -18.0
+offset_left = -92.5
+offset_top = -27.0
+offset_right = 92.5
+offset_bottom = 27.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 33
-text = "Hit"
+text = "Game Over
+"
+
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=2143954509]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -255.0
+offset_top = -65.0
+offset_right = -31.0
+offset_bottom = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_o7wsb")
+step = 1.0
+value = 100.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI" unique_id=436478850]
+visible = false
+layout_mode = 0
+offset_right = 231.0
+offset_bottom = 437.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "WSAD to move
+Right click to shoot
+Left click to swing
+R to dash
+Shift to run
+Space to jump
+
+When projectile/attack incoming make sure to dash or jump to dodge it, it makes u invincible for a few seconds
+
+This is js a super short prototype for this rn, boss is the first boss of the game with 2 phases"
+
+[node name="PlayerArmatureFuckery" type="Node" parent="." unique_id=1257554472]
+script = ExtResource("13_o7wsb")

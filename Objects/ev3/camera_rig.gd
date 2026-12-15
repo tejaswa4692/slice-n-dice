@@ -18,6 +18,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	
 	if event is InputEventKey:
+		if Input.is_action_just_pressed("ui_cancel"):
+			if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			else:
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if Input.is_action_just_pressed("run"):
 			tween_fov(90.0, 0.3)
 		if Input.is_action_just_released("run"):
